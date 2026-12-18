@@ -1,10 +1,12 @@
+use std::cmp::min;
+
 use fontdue::Font;
 use image::ImageBuffer;
 
 fn main() {
-    let mut buf = ImageBuffer::new(800, 800);
+    let mut buf = ImageBuffer::new(256, 256);
     for (x, y, pixel) in buf.enumerate_pixels_mut() {
-        *pixel = image::Rgb([u8::MAX, u8::MIN, u8::MIN]);
+        *pixel = image::Rgb([u8::MAX, min(x as u8, u8::MAX), min(y as u8, u8::MAX)]);
     }
     buf.save("test.png").unwrap();
 }
